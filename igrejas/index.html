@@ -1,244 +1,185 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Igrejas Próximas - Pastoral Universitária da Unicamp</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary-blue: #0056b3; 
-            --light-blue: #eef2f6;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --bg-color: #f3f4f6;
-            --card-bg: #ffffff;
-            --accent: #d90429;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igrejas Próximas — Pastoral Universitária da Unicamp</title>
+  <meta name="description" content="Horários de missas dominicais e semanais em paróquias, mosteiros e comunidades próximas à Unicamp, em Barão Geraldo.">
+  <link rel="icon" href="../logo.png" type="image/png">
 
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 
-        /* Cabeçalho de Navegação */
-        header {
-            background-color: var(--primary-blue);
-            padding: 1rem 2rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        header nav {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        header nav a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            padding: 8px 16px;
-            border-radius: 6px;
-            background-color: rgba(255, 255, 255, 0.1);
-            transition: background-color 0.2s;
-        }
-
-        header nav a:hover, header nav a.active {
-            background-color: rgba(255, 255, 255, 0.25);
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        
-        .page-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        h1 {
-            color: var(--text-main);
-            font-size: 28px;
-            font-weight: 700;
-            margin: 0 0 10px 0;
-        }
-
-        .subtitle {
-            font-size: 15px;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 24px;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-            border: 1px solid #e5e7eb;
-        }
-
-        h2 {
-            color: var(--primary-blue);
-            font-size: 20px;
-            font-weight: 600;
-            margin: 0 0 20px 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .info-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .info-list li {
-            padding: 12px 0;
-            border-bottom: 1px solid #f3f4f6;
-            font-size: 15px;
-        }
-
-        .info-list li:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .info-list strong {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .church-block {
-            margin-bottom: 30px;
-        }
-        
-        .church-block:last-child {
-            margin-bottom: 0;
-        }
-
-        .alert {
-            background-color: #f0f7ff;
-            border-left: 4px solid var(--primary-blue);
-            color: #1e40af;
-            padding: 16px;
-            border-radius: 6px;
-            margin-bottom: 30px;
-            font-size: 14px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        @media (max-width: 600px) {
-            .card {
-                padding: 20px;
-            }
-            h1 {
-                font-size: 24px;
-            }
-            header nav {
-                justify-content: center;
-            }
-        }
-    </style>
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 
-    <header>
-        <nav>
-            <a href="../">Início</a>
-            <a href="../#atividades">Atividades</a>
-            <a href="../#contato">Contato</a>
-            <a href="" class="active">Igrejas Próximas</a>
-            <a href="../agendamento/" class = "active">Confissão</a>
+  <!-- HEADER FIXO -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../" class="brand-link">
+        <img src="../logo.png" alt="Logo Pastoral Universitária da Unicamp">
+        <div class="brand-text">
+          <strong>Pastoral Universitária</strong>
+          <span>UNICAMP</span>
+        </div>
+      </a>
 
-        </nav>
-    </header>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="../">Início</a>
+        <a href="../#missas">Missas</a>
+        <a href="../#atividades">Atividades</a>
+        <a href="./" class="active">Igrejas Próximas</a>
+        <a href="../#contato">Contato</a>
+      </nav>
 
-    <main class="container">
-        
-        <div class="page-header">
-            <h1>Igrejas Próximas à Unicamp</h1>
-            <p class="subtitle">
-                Opções para missas dominicais e sacramentos na região de Barão Geraldo
-            </p>
+      <div class="header-actions">
+        <button class="btn-font" onclick="toggleFontSize()" title="Aumentar ou restaurar tamanho da fonte" aria-label="Alterar tamanho da fonte">A</button>
+        <button class="btn-pix" onclick="openPixModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          PIX
+        </button>
+        <button id="btn-menu-mobile" class="btn-menu-mobile" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
+      <a href="../" onclick="closeMobileMenu()">Início</a>
+      <a href="../#missas" onclick="closeMobileMenu()">Missas no Campus</a>
+      <a href="../#atividades" onclick="closeMobileMenu()">Atividades e Grupos</a>
+      <a href="./" class="active" onclick="closeMobileMenu()">Igrejas Próximas</a>
+      <a href="../#contato" onclick="closeMobileMenu()">Contato e Apoio</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO INTERNO -->
+    <section class="page-hero">
+      <div class="section-container page-hero-inner">
+        <div>
+          <span class="tag-subtitle" style="color: #bae6fd;">Barão Geraldo • Campinas</span>
+          <h1>Igrejas Próximas à Unicamp</h1>
+          <p>Opções de paróquias, mosteiros e comunidades para missas dominicais e vida sacramental na região do campus.</p>
+        </div>
+        <svg class="page-hero-icon" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.4" aria-hidden="true">
+          <path d="M12 2v4m-2-2h4M6 22V10l6-4 6 4v12M2 22h20M10 22v-5a2 2 0 114 0v5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- LISTA DE IGREJAS -->
+    <section class="section-light">
+      <div class="section-container">
+        <div class="cards-grid-3">
+
+          <article class="white-card">
+            <div class="card-eyebrow">
+              <span class="pill">Paróquia</span>
+              <span class="pill pill-muted">Barão Geraldo</span>
+            </div>
+            <h3>Paróquia Santa Isabel</h3>
+            <p class="card-desc">A principal paróquia do distrito de Barão Geraldo, muito frequentada por estudantes, professores e famílias da região.</p>
+
+            <div class="card-meta-box">
+              <strong>Domingos: 09h, 11h e 18h</strong>
+              <span>Sábados: 18h • Terça a Sexta: 19h</span>
+              <span>Rua Benedito Alves Aranha, 226 — Barão Geraldo</span>
+            </div>
+
+            <div class="card-links">
+              <a class="text-action" href="https://maps.google.com/?q=Paróquia+Santa+Isabel+Barão+Geraldo" target="_blank" rel="noopener noreferrer">
+                Abrir no Google Maps ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="white-card">
+            <div class="card-eyebrow">
+              <span class="pill">Mosteiro</span>
+              <span class="pill pill-muted">Jd. Santa Genebra II</span>
+            </div>
+            <h3>Carmelo Santa Teresinha</h3>
+            <p class="card-desc">Mosteiro católico de clausura onde as irmãs carmelitas vivem dedicadas à vida contemplativa e à oração pela Igreja e pelo mundo.</p>
+
+            <div class="card-meta-box">
+              <strong>Missas diárias: 07h</strong>
+              <span>Rua Luiz Vicentin, 612 — Jardim Santa Genebra II, Barão Geraldo</span>
+            </div>
+
+            <div class="card-links">
+              <a class="text-action" href="https://www.google.com/maps/search/?api=1&query=Carmelo+Santa+Teresinha+Barao+Geraldo+Campinas" target="_blank" rel="noopener noreferrer">
+                Abrir no Google Maps ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="white-card card-dark-accent">
+            <div class="card-eyebrow">
+              <span class="pill">Comunidade</span>
+              <span class="pill pill-muted">Cidade Universitária</span>
+            </div>
+            <h3>Comunidade Cristo Redentor</h3>
+            <p class="card-desc">Comunidade localizada na Cidade Universitária, muito próxima ao campus da Unicamp, com celebração aos sábados à noite.</p>
+
+            <div class="card-meta-box">
+              <strong>Sábados: 19h30</strong>
+              <span>R. Eurico Wanderley de Moraes Carvalho, 298 — Cidade Universitária</span>
+            </div>
+
+            <div class="card-links">
+              <a class="text-action" href="https://www.google.com/maps/search/?api=1&query=R.+Eurico+Wanderley+de+Moraes+Carvalho+298+Campinas" target="_blank" rel="noopener noreferrer">
+                Abrir no Google Maps ↗
+              </a>
+            </div>
+          </article>
+
         </div>
 
-  
+        <div class="callout-banner">
+          <div>
+            <h3>Quer conferir as missas durante a semana no campus?</h3>
+            <p>Volte para a página inicial e veja a programação completa de segunda a sexta na Unicamp.</p>
+          </div>
+          <a href="../#missas" class="btn-primary">&lsaquo; Voltar para Missas no Campus</a>
+        </div>
+      </div>
+    </section>
 
-        <section class="card">
-            <h2> Paróquia Santa Isabel</h2>
-            
-            <div class="church-block">
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">A principal paróquia do distrito de Barão Geraldo, muito frequentada por estudantes e professores.</p>
-                
-                
-                <ul class="info-list">
-                    <li>📍 <strong>Endereço:</strong> Rua Benedito Alves Aranha, 226 - Barão Geraldo</li>
-                    <li>🕒 <strong>Missas aos Domingos:</strong> 09h, 11h, 18h</li>
-                    <li>🕒 <strong>Missas aos Sábados:</strong> 18h</li>
-                    <li>🕒 <strong>Missas durante a semana:</strong> Terça a Sexta às 19h</li>
-                    <li>🔗 <a href="https://maps.google.com/?q=Paróquia+Santa+Isabel+Barão+Geraldo" target="_blank" style="color: var(--primary-blue); text-decoration: none; font-weight: 500;">Abrir no Google Maps ↗</a></li>
-                </ul>
-            </div>
+  </main>
 
-            <h2> Carmelo Santa Teresinha</h2>
-            
-            <div class="church-block">
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Um mosteiro católico de clausura, onde as freiras vivem reclusas, focadas e oração</p>
-                
-                
-                <ul class="info-list">
-                    <li>📍 <strong>Endereço:</strong> Rua Luiz Vicentin, 612 - Jardim Santa Genebra II - Barão Geraldo</li>
-                    <li>🕒 <strong>Missas diárias:</strong> 07h</li>
-                    <li>🔗 <a href="https://www.google.com.br/maps/place/Carmelo+Santa+Teresinha/@-22.8313735,-47.0881661,17z/data=!3m1!4b1!4m6!3m5!1s0x94c8c6c5fa716767:0xff7cf3144c572dee!8m2!3d-22.8313785!4d-47.0855965!16s%2Fg%2F1thzvxdp?hl=pt-BR&entry=ttu&g_ep=EgoyMDI2MDIxOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" style="color: var(--primary-blue); text-decoration: none; font-weight: 500;">Abrir no Google Maps ↗</a></li>
-                </ul>
-            </div>
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="../">Início</a>
+        <a href="../#missas">Missas</a>
+        <a href="../#atividades">Atividades</a>
+        <a href="./">Igrejas Próximas</a>
+        <a href="https://www.instagram.com/pastoralunicamp/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <p class="footer-copy">© 2026 Pastoral Universitária da Unicamp. Todos os direitos reservados.</p>
+    </div>
+  </footer>
 
-        </section>
+  <!-- MODAL PIX -->
+  <div id="modal-pix" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
+    <div class="modal-box">
+      <span class="tag-subtitle" style="color: var(--blue-primary); margin-bottom: 6px;">Doações e Ajuda</span>
+      <h3 id="modal-pix-title" class="serif-title">Apoie a Pastoral</h3>
+      <p>Sua contribuição ajuda a manter nossas missas, grupos e eventos universitários na Unicamp.</p>
+      <div id="pix-key-value" class="pix-key-box">pu.unicamp@gmail.com</div>
+      <div class="modal-actions">
+        <button class="btn-copy-pix" onclick="copyPixKey(this)">Copiar chave PIX</button>
+        <button class="btn-close-modal" onclick="closePixModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
 
-        <section class="card">
-            <h2>🏥 Outras Comunidades e Capelas</h2>
-            
-            <div class="church-block">
-                <strong style="display: block; font-size: 16px; margin-bottom: 5px;">Comunidade Cristo Redentor</strong>
-                <ul class="info-list">
-                    <li>📍 <strong>Local:</strong> R. Eurico Wanderley de Moraes Carvalho, 298 - Cidade Universitária, Campinas - SP, 13083-795</li>
-                    <li>🕒 <strong>Missa:</strong> Sábados às 19h30</li>
-                </ul>
-            </div>
-
-            <div style="border-top: 1px dashed #e5e7eb; margin: 20px 0;"></div>
-
-        
-        </section>
-
-    </main>
-
-    <footer>
-        <p>© 2026 Pastoral Universitária da Unicamp. Todos os direitos reservados.</p>
-    </footer>
-
+  <script src="../dados.js"></script>
+  <script src="../app.js"></script>
 </body>
 </html>
