@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intenções da Missa — Pastoral Universitária da Unicamp</title>
+  <meta name="description" content="Envie suas intenções para as missas semanais na Unicamp e acompanhe o mural de intenções da Pastoral Universitária.">
+  <link rel="icon" href="../logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- HEADER FIXO -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../" class="brand-link">
+        <img src="../logo.png" alt="Logo Pastoral Universitária da Unicamp">
+        <span class="brand-name">Pastoral Universitária</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="../">Início</a>
+        <a href="../#missas">Missas</a>
+        <a href="../#atividades">Programação</a>
+        <a href="./" class="active">Intenções</a>
+        <a href="../igrejas/">Igrejas Próximas</a>
+        <a href="../#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-font" onclick="toggleFontSize()" title="Aumentar ou restaurar fonte" aria-label="Alterar tamanho da fonte">A</button>
+        <button class="btn-pix" onclick="openPixModal()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          PIX
+        </button>
+        <button id="btn-menu-mobile" class="btn-menu-mobile" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
+      <a href="../" onclick="closeMobileMenu()">Início</a>
+      <a href="../#missas" onclick="closeMobileMenu()">Missas no Campus</a>
+      <a href="../#atividades" onclick="closeMobileMenu()">Programação Semanal</a>
+      <a href="./" class="active" onclick="closeMobileMenu()">Intenções da Missa</a>
+      <a href="../igrejas/" onclick="closeMobileMenu()">Igrejas Próximas</a>
+      <a href="../#contato" onclick="closeMobileMenu()">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- FAIXA SUPERIOR -->
+    <section class="page-band">
+      <div class="wrap">
+        <span class="eyebrow" style="color: #e0f2fe;">Santa Missa na Unicamp</span>
+        <h1>Intenções da Missa</h1>
+        <p>Envie sua intenção para as missas semanais na Sala EM20 e acompanhe abaixo o quadro de intenções aprovadas da semana.</p>
+      </div>
+    </section>
+
+    <!-- 01. FORMULÁRIO DE ENVIO -->
+    <section class="section-white">
+      <div class="wrap intentions-layout">
+        <div>
+          <span class="eyebrow" style="color: var(--blue-primary);">Enviar Pedido</span>
+          <h2 class="serif" style="font-size: clamp(1.8rem, 3vw, 2.3rem); color: var(--blue-dark); margin-bottom: 12px;">Coloque sua intenção</h2>
+          <p style="color: var(--ink-muted);">
+            As intenções enviadas são recebidas pela equipe de liturgia da Pastoral Universitária e levadas ao altar nas celebrações semanais no campus.
+          </p>
+
+          <div class="intentions-notes">
+            <div>
+              <strong>Horário de corte:</strong> pedidos enviados até 30 minutos antes da Santa Missa entram na celebração do dia; após esse horário, ficam para a próxima missa.
+            </div>
+            <div>
+              <strong>Privacidade e moderação:</strong> se você não marcar a autorização para o mural, sua intenção ficará visível apenas para o padre e a equipe da missa. Pedidos autorizados passam por revisão antes de aparecerem no quadro abaixo.
+            </div>
+            <div>
+              <a class="inline-link" href="#mural">Ir direto para o mural da semana ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="intention-form" class="intention-form" novalidate>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="missa">Qual Missa?</label>
+              <select id="missa" name="missa" required>
+                <option value="Quarta-feira (18h10)">Quarta-feira — 18h10 (EM20)</option>
+                <option value="Quinta-feira (12h15)">Quinta-feira — 12h15 (EM20)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tipo">Tipo de intenção</label>
+              <select id="tipo" name="tipo" required>
+                <option value="Ação de graças">Ação de graças</option>
+                <option value="Saúde e enfermos">Saúde e enfermos</option>
+                <option value="Falecidos (em sufrágio)">Falecidos (em sufrágio)</option>
+                <option value="Aniversário">Aniversário</option>
+                <option value="Intenção particular">Intenção particular</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="texto">Intenção / Nome(s)</label>
+            <textarea id="texto" name="texto" maxlength="320" required placeholder="Ex.: Pela saúde de Maria Silva / Pela alma de João Souza / Em ação de graças pela família..."></textarea>
+            <span class="field-hint">Máximo de 320 caracteres.</span>
+          </div>
+
+          <div class="field">
+            <label for="autor">Seu nome (opcional)</label>
+            <input type="text" id="autor" name="autor" maxlength="80" placeholder="Deixe em branco para enviar de forma anônima">
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="autorizouMural" name="autorizouMural">
+            <span>Autorizo exibir esta intenção no quadro público abaixo (após revisão da equipe da Pastoral).</span>
+          </label>
+
+          <button id="btn-submit" type="submit" class="btn-submit">Enviar intenção</button>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 02. MURAL DE INTENÇÕES DA SEMANA -->
+    <section id="mural" class="section-navy">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="eyebrow" style="color: #7dd3fc;">Quadro da Semana</span>
+          <h2>Mural de Intenções</h2>
+          <p>Intenções publicadas pela Pastoral para a celebração desta semana. Reze conosco por cada pedido.</p>
+        </div>
+
+        <div class="day-tabs" role="tablist" aria-label="Filtrar intenções por missa">
+          <button class="day-tab active" onclick="filterIntentions('Todas', this)">Todas</button>
+          <button class="day-tab" onclick="filterIntentions('Quarta-feira (18h10)', this)">Quarta · 18h10</button>
+          <button class="day-tab" onclick="filterIntentions('Quinta-feira (12h15)', this)">Quinta · 12h15</button>
+        </div>
+
+        <ul id="mural-list" class="mural-list">
+          <li class="mural-empty">Carregando intenções da semana...</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Pastoral Universitária da Unicamp</span>
+      <span>
+        <a href="https://www.unicamp.br/" target="_blank" rel="noopener noreferrer">Unicamp</a>
+        &nbsp;·&nbsp;
+        <a href="https://arquidiocesecampinas.com/" target="_blank" rel="noopener noreferrer">Arquidiocese de Campinas</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- MODAL PIX -->
+  <div id="modal-pix" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
+    <div class="modal-box">
+      <h3 id="modal-pix-title" class="serif">Apoie a Pastoral</h3>
+      <p>Sua contribuição ajuda a manter nossas atividades e eventos universitários.</p>
+      <div class="pix-code" data-pix-key>pu.unicamp@gmail.com</div>
+      <div class="modal-actions">
+        <button class="btn-copy" onclick="copyPixKey(this)">Copiar chave</button>
+        <button class="btn-close-modal" onclick="closePixModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../dados.js"></script>
+  <script src="../app.js"></script>
+  <script src="intencoes.js"></script>
+</body>
+</html>

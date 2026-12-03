@@ -747,6 +747,213 @@ h1, h2, h3, .serif {
 }
 
 /* ==========================================================================
+   PÁGINA INTENÇÕES DA MISSA (FORMULÁRIO + MURAL EDITORIAL)
+   ========================================================================== */
+.intentions-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.intentions-notes {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: calc(0.92rem * var(--font-scale));
+  color: var(--ink-muted);
+}
+
+.intentions-notes strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.intention-form {
+  background: var(--bg-page);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue-primary);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.field input[type="text"],
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: 'Outfit', sans-serif;
+  font-size: calc(0.95rem * var(--font-scale));
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 11px 13px;
+  transition: border-color 0.15s;
+}
+
+.field input[type="text"]:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+}
+
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  margin-top: 4px;
+  accent-color: var(--blue-primary);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn-submit {
+  background: var(--blue-primary);
+  color: #ffffff;
+  border: none;
+  padding: 13px 24px;
+  border-radius: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: calc(0.95rem * var(--font-scale));
+  cursor: pointer;
+  width: fit-content;
+  transition: background-color 0.15s;
+}
+
+.btn-submit:hover {
+  background: var(--blue-primary-hover);
+}
+
+.btn-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.form-feedback {
+  display: none;
+  padding: 13px 16px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  border-left: 3px solid var(--blue-primary);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.form-feedback.show {
+  display: block;
+}
+
+.form-feedback.is-error {
+  border-left-color: #dc2626;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.form-feedback.is-success {
+  border-left-color: #059669;
+  color: #065f46;
+  background: #ecfdf5;
+}
+
+/* Mural de Intenções (sobre fundo escuro editorial) */
+.mural-list {
+  list-style: none;
+}
+
+.mural-row {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 12px 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-dark);
+  align-items: baseline;
+}
+
+.mural-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mural-mass {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.mural-type {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.mural-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: calc(1.22rem * var(--font-scale));
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.mural-author {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #94b8cc;
+}
+
+.mural-empty {
+  padding: 32px 0;
+  color: #cbd5e1;
+  font-size: calc(0.98rem * var(--font-scale));
+  border-bottom: 1px solid var(--line-dark);
+}
+
+/* ==========================================================================
    RODAPÉ
    ========================================================================== */
 .site-footer {
@@ -843,7 +1050,10 @@ h1, h2, h3, .serif {
 
   .mass-grid,
   .contact-layout,
-  .church-row {
+  .church-row,
+  .intentions-layout,
+  .mural-row,
+  .form-row-2 {
     grid-template-columns: 1fr;
   }
 

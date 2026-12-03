@@ -4,9 +4,11 @@ Site oficial da **Pastoral Universitária da Unicamp** (Campinas/SP), com a iden
 
 ## Estrutura do Projeto
 
-- `index.html` — Página principal (Hero, Hoje na Pastoral, Missas no Campus, Atividades com filtro por dia da semana, Acolhimento para Calouros e Contato/PIX)
+- `index.html` — Página principal (Hero, Missas no Campus, Programação Semanal e Contato/PIX)
+- `intencoes/index.html` — Página de **Intenções da Missa** (formulário de envio + mural moderado via Google Planilhas)
 - `igrejas/index.html` — Igrejas Próximas à Unicamp (missas de fim de semana em Barão Geraldo)
-- `dados.js` — **Arquivo único para editar horários, salas, links do Google Meet, contatos e chave PIX**
+- `google-apps-script-intencoes.gs` — Código pronto para colar no Google Apps Script da Planilha de Intenções
+- `dados.js` — **Arquivo único para editar horários, salas, links do Google Meet, URL das intenções, contatos e chave PIX**
 - `styles.css` — Estilos e paleta oficial da marca (`#02a0db` / `#064b6e`)
 - `app.js` — Filtro de atividades por dia, painel dinâmico "Hoje na Pastoral", botão de fonte `A`, menu mobile e modal de PIX com cópia rápida
 - `logo.png` — Logo oficial da Pastoral
@@ -58,3 +60,23 @@ Em 1–2 minutos o site estará no ar em **`https://puunicamp.github.io/`** — 
 Para que cartazes, QR Codes e links antigos de `https://puunicamp.github.io/Pastoral/` não parem de funcionar:
 1. No repositório antigo `puunicamp/Pastoral`, substitua o conteúdo do `index.html` pelo conteúdo do arquivo `redirect-antigo-pastoral.html`.
 2. Assim, quem acessar `/Pastoral/` será redirecionado automaticamente para `https://puunicamp.github.io/`.
+
+---
+
+## Como conectar a aba de Intenções da Missa ao Google Planilhas (2 minutos)
+
+1. Crie uma planilha nova no Google Drive da Pastoral (ex.: **Intenções da Missa — PU Unicamp**).
+2. No menu da planilha, vá em **Extensões → Apps Script**.
+3. Apague o código inicial e cole todo o conteúdo do arquivo `google-apps-script-intencoes.gs`.
+4. Salve (`Ctrl + S`).
+5. Clique em **Implantar → Nova implantação**, escolha **App da Web**:
+   - **Executar como:** `Eu` (conta da Pastoral)
+   - **Quem pode acessar:** `Qualquer pessoa`
+6. Clique em **Implantar**, autorize o acesso e copie a **URL do app da Web** (termina com `/exec`).
+7. Cole essa URL em `dados.js` no campo `intencoes.scriptUrl` e faça `git push` para `site-raiz main`.
+
+### Como gerenciar o Mural de Intenções no dia a dia
+- Tudo que for enviado pelo site cai na planilha com `Aprovado = NÃO` (proteção contra spam).
+- Para publicar uma intenção no quadro público do site, basta escrever **`SIM`** na coluna **Aprovado**.
+- Vocês também podem digitar intenções manualmente direto na planilha com `Aprovado = SIM`.
+- Após a missa de quinta-feira, basta mudar `SIM` para `NÃO` (ou arquivar/apagar as linhas) para limpar o mural para a próxima semana.

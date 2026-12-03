@@ -16,6 +16,12 @@ window.PASTORAL_DATA = {
     whatsappUrl: ""
   },
 
+  intencoes: {
+    // Cole aqui a URL do App da Web do Google Apps Script (termina com /exec)
+    // Veja o passo a passo de 2 minutos no arquivo README.md
+    scriptUrl: ""
+  },
+
   missas: [
     {
       dia: "Quarta-feira",
