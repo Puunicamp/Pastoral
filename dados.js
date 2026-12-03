@@ -19,7 +19,7 @@ window.PASTORAL_DATA = {
   intencoes: {
     // Cole aqui a URL do App da Web do Google Apps Script (termina com /exec)
     // Veja o passo a passo de 2 minutos no arquivo README.md
-    scriptUrl: ""
+    scriptUrl: "https://script.google.com/macros/s/AKfycbzYFfjyMPUdPhbTbFnV1KBbZkZ4utD_wF2IG53gp-3MdpWXTv0Y-AsNcFkymGod8-nx9w/exec"
   },
 
   missas: [
