@@ -1,18 +1,18 @@
 /* ==========================================================================
-   PASTORAL UNIVERSITÁRIA DA UNICAMP — INTERAÇÕES E RENDERIZAÇÃO
+   PASTORAL UNIVERSITÁRIA DA UNICAMP — SCRIPT PRINCIPAL
    ========================================================================== */
 
 (function () {
   const data = window.PASTORAL_DATA;
 
-  // 1. Acessibilidade: alternar tamanho da fonte (botão A)
+  // Alternar tamanho da fonte (botão A)
   let fontExpanded = false;
   window.toggleFontSize = function () {
     fontExpanded = !fontExpanded;
     document.documentElement.style.setProperty('--font-scale', fontExpanded ? '1.14' : '1');
   };
 
-  // 2. Menu mobile
+  // Menu mobile
   window.toggleMobileMenu = function () {
     const nav = document.getElementById('mobile-nav');
     const btn = document.getElementById('btn-menu-mobile');
@@ -29,7 +29,7 @@
     if (btn) btn.setAttribute('aria-expanded', 'false');
   };
 
-  // 3. Modal PIX + Copiar chave
+  // Modal PIX
   window.openPixModal = function () {
     const modal = document.getElementById('modal-pix');
     if (!modal) return;
@@ -44,37 +44,38 @@
     document.body.style.overflow = '';
   };
 
+  // Copiar chave PIX
   window.copyPixKey = function (buttonEl) {
     const key = (data && data.contato && data.contato.pixKey) || 'pu.unicamp@gmail.com';
-    const originalText = buttonEl ? buttonEl.textContent : 'Copiar chave PIX';
+    const original = buttonEl ? buttonEl.textContent : 'Copiar chave';
 
-    const showCopied = () => {
+    const confirmCopy = () => {
       if (!buttonEl) return;
-      buttonEl.textContent = 'Chave copiada ✓';
+      buttonEl.textContent = 'Copiado';
       setTimeout(() => {
-        buttonEl.textContent = originalText;
-      }, 2200);
+        buttonEl.textContent = original;
+      }, 2000);
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(key).then(showCopied).catch(() => fallbackCopy(key, showCopied));
+      navigator.clipboard.writeText(key).then(confirmCopy).catch(() => fallbackCopy(key, confirmCopy));
     } else {
-      fallbackCopy(key, showCopied);
+      fallbackCopy(key, confirmCopy);
     }
   };
 
   function fallbackCopy(text, onDone) {
-    const input = document.createElement('textarea');
-    input.value = text;
-    input.style.position = 'fixed';
-    input.style.opacity = '0';
-    document.body.appendChild(input);
-    input.select();
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
     try {
       document.execCommand('copy');
       onDone();
     } catch (_) {}
-    document.body.removeChild(input);
+    document.body.removeChild(area);
   }
 
   document.addEventListener('keydown', (e) => {
@@ -84,7 +85,6 @@
     }
   });
 
-  // Fechar modal ao clicar fora da caixa
   document.addEventListener('click', (e) => {
     const modal = document.getElementById('modal-pix');
     if (modal && e.target === modal) {
@@ -92,192 +92,91 @@
     }
   });
 
-  // 4. Preenchimento dinâmico na página inicial (quando PASTORAL_DATA existe)
   if (!data) return;
 
-  // Atualizar PIX modal e contatos se existirem na página
-  const pixKeyEl = document.getElementById('pix-key-value');
-  if (pixKeyEl && data.contato.pixKey) {
-    pixKeyEl.textContent = data.contato.pixKey;
-  }
+  // Atualiza chave PIX exibida
+  document.querySelectorAll('[data-pix-key]').forEach((el) => {
+    el.textContent = data.contato.pixKey;
+  });
 
-  // Se o link do WhatsApp for preenchido em dados.js, adiciona o botão automaticamente
+  // Se whatsappUrl for preenchido em dados.js, mostra linha na lista de contato
   if (data.contato.whatsappUrl) {
-    const heroCta = document.querySelector('.hero-cta-row');
-    if (heroCta) {
-      const waBtn = document.createElement('a');
-      waBtn.href = data.contato.whatsappUrl;
-      waBtn.target = '_blank';
-      waBtn.rel = 'noopener noreferrer';
-      waBtn.className = 'btn-outline-white';
-      waBtn.textContent = 'Grupo de WhatsApp ↗';
-      heroCta.appendChild(waBtn);
+    const infoList = document.getElementById('contact-info-list');
+    if (infoList) {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span class="label">Grupo de WhatsApp</span>
+        <a class="inline-link" href="${data.contato.whatsappUrl}" target="_blank" rel="noopener noreferrer">Entrar no grupo ↗</a>
+      `;
+      infoList.prepend(li);
     }
   }
 
-  // Renderizar "Hoje na Pastoral" no Hero
-  function renderTodayBox() {
-    const labelEl = document.getElementById('today-label');
-    const listEl = document.getElementById('today-list');
-    if (!labelEl || !listEl) return;
+  // Renderizar Missas
+  function renderMissas() {
+    const el = document.getElementById('mass-grid');
+    if (!el) return;
 
-    const diasSemana = [
-      'Domingo',
-      'Segunda-feira',
-      'Terça-feira',
-      'Quarta-feira',
-      'Quinta-feira',
-      'Sexta-feira',
-      'Sábado'
-    ];
-
-    const hoje = new Date().getDay();
-    const isFimDeSemana = hoje === 0 || hoje === 6;
-    const diaAlvo = isFimDeSemana ? 1 : hoje;
-
-    labelEl.textContent = isFimDeSemana
-      ? 'Começa segunda-feira na Pastoral'
-      : `Hoje na Pastoral • ${diasSemana[hoje]}`;
-
-    const eventosHoje = [];
-
-    data.missas
-      .filter((m) => m.diaNumero === diaAlvo)
-      .forEach((m) => {
-        eventosHoje.push({
-          horario: m.horario,
-          titulo: m.titulo,
-          local: m.local
-        });
-      });
-
-    data.atividades
-      .filter((a) => a.diaNumero === diaAlvo)
-      .forEach((a) => {
-        eventosHoje.push({
-          horario: a.horario,
-          titulo: `${a.nome} (${a.sigla})`,
-          local: a.local
-        });
-      });
-
-    let html = eventosHoje
+    el.innerHTML = data.missas
       .map(
-        (ev) => `
-          <li>
-            <strong>${ev.horario} — ${ev.titulo}</strong>
-            <span>${ev.local}</span>
-          </li>
+        (m, idx) => `
+          <div class="mass-item ${idx === 2 ? 'mass-hc' : ''}">
+            <div class="mass-day">${m.dia}</div>
+            <div class="mass-time">${m.horario}</div>
+            <div class="mass-place">${m.local}</div>
+            <div class="mass-org">${m.organizacao}</div>
+            <a class="inline-link" href="${m.mapaUrl}" target="_blank" rel="noopener noreferrer">Ver no mapa ↗</a>
+          </div>
         `
       )
       .join('');
-
-    if (isFimDeSemana) {
-      html += `
-        <li>
-          <strong>Missas de Fim de Semana</strong>
-          <span>Confira os horários das <a href="igrejas/" style="color:#7dd3fc; font-weight:600;">Igrejas Próximas ↗</a></span>
-        </li>
-      `;
-    }
-
-    listEl.innerHTML = html;
   }
 
-  // Renderizar Cards de Missas
-  function renderMissas() {
-    const container = document.getElementById('missas-grid');
-    if (!container) return;
+  // Renderizar Agenda Semanal
+  function renderSchedule(diaFiltro) {
+    const el = document.getElementById('schedule-list');
+    if (!el) return;
 
-    container.innerHTML = data.missas
-      .map(
-        (m, idx) => `
-        <article class="white-card ${idx === 2 ? 'card-dark-accent' : ''}">
-          <div class="card-eyebrow">
-            <span class="pill">${m.dia}</span>
-            <span class="card-time">${m.horario}</span>
-          </div>
-          <h3>${m.titulo}</h3>
-          <div class="card-meta-box">
-            <strong>${m.local}</strong>
-            <span>${m.organizacao}</span>
-          </div>
-          <div class="card-links">
-            <a class="text-action" href="${m.mapaUrl}" target="_blank" rel="noopener noreferrer">
-              Ver no Google Maps ↗
-            </a>
-          </div>
-        </article>
-      `
-      )
-      .join('');
-  }
-
-  // Renderizar Cards de Atividades com filtro por dia
-  let filtroAtual = 'Todos';
-
-  function renderAtividades(diaSelecionado) {
-    const container = document.getElementById('atividades-grid');
-    if (!container) return;
-
-    const filtradas =
-      diaSelecionado === 'Todos'
+    const itens =
+      diaFiltro === 'Todos'
         ? data.atividades
-        : data.atividades.filter((a) => a.dia === diaSelecionado);
+        : data.atividades.filter((a) => a.dia === diaFiltro);
 
-    container.innerHTML = filtradas
+    el.innerHTML = itens
       .map((a) => {
-        const badgeOnline = a.online
-          ? '<span class="pill pill-online">Online</span>'
-          : `<span class="pill pill-muted">${a.categoria}</span>`;
-
-        const links = [];
-        if (a.linkUrl) {
-          links.push(
-            `<a class="text-action" href="${a.linkUrl}" target="_blank" rel="noopener noreferrer">${a.linkTexto} ↗</a>`
-          );
-        }
-        if (a.extraLinkUrl) {
-          links.push(
-            `<a class="text-action" href="${a.extraLinkUrl}" target="_blank" rel="noopener noreferrer">${a.extraLinkTexto} ↗</a>`
-          );
-        }
-        if (a.instagramUrl) {
-          links.push(
-            `<a class="text-action" href="${a.instagramUrl}" target="_blank" rel="noopener noreferrer">${a.instagramHandle} ↗</a>`
-          );
-        }
+        const linksHtml = (a.links || [])
+          .map(
+            (l) =>
+              `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.texto} ↗</a>`
+          )
+          .join('');
 
         return `
-          <article class="white-card">
-            <div class="card-eyebrow">
-              <span class="pill">${a.diaCompleto}</span>
-              ${badgeOnline}
+          <li class="schedule-row">
+            <div class="schedule-when">
+              <span class="schedule-day">${a.diaCompleto}</span>
+              <span class="schedule-time">${a.horario}</span>
             </div>
-            <div class="card-subtitle-sigla">${a.sigla}</div>
-            <h3>${a.nome}</h3>
-            <p class="card-desc">${a.descricao}</p>
-            <div class="card-meta-box">
-              <strong>${a.horario}</strong>
-              <span>${a.local}</span>
+            <div class="schedule-info">
+              <h3>${a.nome}</h3>
+              <div class="schedule-place">${a.local}</div>
+              <div class="schedule-summary">${a.resumo}</div>
             </div>
-            <div class="card-links">
-              ${links.join('')}
+            <div class="schedule-links">
+              ${linksHtml}
             </div>
-          </article>
+          </li>
         `;
       })
       .join('');
   }
 
-  window.filterActivities = function (dia, btnEl) {
-    filtroAtual = dia;
-    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+  window.filterDay = function (dia, btnEl) {
+    document.querySelectorAll('.day-tab').forEach((b) => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
-    renderAtividades(filtroAtual);
+    renderSchedule(dia);
   };
 
-  renderTodayBox();
   renderMissas();
-  renderAtividades('Todos');
+  renderSchedule('Todos');
 })();

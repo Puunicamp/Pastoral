@@ -2,11 +2,8 @@
  * ============================================================================
  * DADOS DA PASTORAL UNIVERSITÁRIA DA UNICAMP
  * ============================================================================
- * Para atualizar horários, salas ou links no início de cada semestre,
- * basta editar este arquivo! Não é preciso mexer no HTML nem no CSS.
- *
- * Dica: diaNumero segue o padrão do JavaScript:
- * 0 = Domingo, 1 = Segunda, 2 = Terça, 3 = Quarta, 4 = Quinta, 5 = Sexta, 6 = Sábado
+ * Para alterar horários, salas ou links no início de cada semestre,
+ * edite apenas este arquivo.
  */
 
 window.PASTORAL_DATA = {
@@ -15,145 +12,113 @@ window.PASTORAL_DATA = {
     instagramUrl: "https://www.instagram.com/pastoralunicamp/",
     email: "pastoral.unicamp@gmail.com",
     pixKey: "pu.unicamp@gmail.com",
-    pixDescricao:
-      "Sua contribuição ajuda a manter nossas missas, atividades, formações e eventos universitários na Unicamp.",
-    // Se tiver um link de convite do grupo de WhatsApp aberto, cole aqui (se deixar vazio "", o botão abre o Instagram):
+    // Opcional: cole aqui o link de convite do grupo de WhatsApp, se quiser exibir no site
     whatsappUrl: ""
   },
 
   missas: [
     {
-      dia: "Quartas-feiras",
-      diaNumero: 3,
+      dia: "Quarta-feira",
       horario: "18h10",
-      titulo: "Santa Missa no Campus",
       local: "Sala EM20 — Bloco A (FEA/FEM)",
-      organizacao: "Pastoral Universitária da Unicamp",
+      organizacao: "Pastoral Universitária",
       mapaUrl: "https://www.google.com/maps/search/?api=1&query=FEA+FEM+Unicamp+Campinas"
     },
     {
-      dia: "Quintas-feiras",
-      diaNumero: 4,
+      dia: "Quinta-feira",
       horario: "12h15",
-      titulo: "Santa Missa no Campus",
       local: "Sala EM20 — Bloco A (FEA/FEM)",
-      organizacao: "Pastoral Universitária da Unicamp",
+      organizacao: "Pastoral Universitária",
       mapaUrl: "https://www.google.com/maps/search/?api=1&query=FEA+FEM+Unicamp+Campinas"
     },
     {
-      dia: "Sextas-feiras",
-      diaNumero: 5,
+      dia: "Sexta-feira",
       horario: "13h15",
-      titulo: "Santa Missa na Capela",
       local: "Capela do Hospital de Clínicas (HC)",
-      organizacao: "Capelania do Hospital de Clínicas",
+      organizacao: "Capelania do HC",
       mapaUrl: "https://www.google.com/maps/search/?api=1&query=Hospital+de+Clinicas+Unicamp+Campinas"
     }
   ],
 
   atividades: [
     {
-      sigla: "GEB",
-      nome: "Grupo de Estudos Bíblicos",
-      categoria: "Formação",
       dia: "Segunda",
       diaCompleto: "Segunda-feira",
-      diaNumero: 1,
       horario: "18h00",
-      local: "Praça da Paz — Unicamp",
-      descricao:
-        "Leitura, estudo e partilha da Sagrada Escritura em um ambiente acolhedor para aprofundar a fé no dia a dia universitário.",
-      linkTexto: "Ver no mapa",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Praca+da+Paz+Unicamp+Campinas"
+      nome: "Grupo de Estudos Bíblicos (GEB)",
+      local: "Praça da Paz",
+      resumo: "Leitura e estudo das Escrituras.",
+      links: [
+        { texto: "Mapa", url: "https://www.google.com/maps/search/?api=1&query=Praca+da+Paz+Unicamp+Campinas" }
+      ]
     },
     {
-      sigla: "GPP",
-      nome: "Grupo de Partilha dos Profissionais",
-      categoria: "Partilha",
       dia: "Segunda",
       diaCompleto: "Segunda-feira",
-      diaNumero: 1,
       horario: "19h00",
+      nome: "Grupo de Partilha dos Profissionais (GPP)",
       local: "Sala FE12 — FEEC",
-      descricao:
-        "Espaço de diálogo e espiritualidade voltado à vivência cristã na vida acadêmica, pesquisa e mercado de trabalho.",
-      linkTexto: "Ver no mapa",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=FEEC+Unicamp+Campinas"
+      resumo: "Partilha voltada a pós-graduandos e profissionais.",
+      links: [
+        { texto: "Mapa", url: "https://www.google.com/maps/search/?api=1&query=FEEC+Unicamp+Campinas" }
+      ]
     },
     {
-      sigla: "GOU Beraká",
-      nome: "Grupo de Oração Universitário",
-      categoria: "Oração",
       dia: "Terça",
       diaCompleto: "Terça-feira",
-      diaNumero: 2,
       horario: "12h20",
+      nome: "Grupo de Oração (GOU Beraká)",
       local: "Sala EM20 — Bloco A (FEA/FEM)",
-      descricao:
-        "Encontro do Ministério Universidades Renovadas com louvor, oração e partilha da Palavra no intervalo do almoço.",
-      instagramHandle: "@gouberakaunicamp",
-      instagramUrl: "https://www.instagram.com/gouberakaunicamp/",
-      linkTexto: "Ver no mapa",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=FEA+FEM+Unicamp+Campinas"
+      resumo: "Ministério Universidades Renovadas.",
+      links: [
+        { texto: "@gouberakaunicamp", url: "https://www.instagram.com/gouberakaunicamp/" },
+        { texto: "Mapa", url: "https://www.google.com/maps/search/?api=1&query=FEA+FEM+Unicamp+Campinas" }
+      ]
     },
     {
-      sigla: "GEDOC",
-      nome: "Grupo de Estudos da Doutrina Católica",
-      categoria: "Formação",
       dia: "Terça",
       diaCompleto: "Terça-feira",
-      diaNumero: 2,
       horario: "18h10",
+      nome: "Grupo de Estudos da Doutrina Católica (GEDOC)",
       local: "Online — Google Meet",
-      online: true,
-      descricao:
-        "Estudo sistemático do Catecismo e dos fundamentos da fé católica, aberto a iniciantes e a quem deseja se aprofundar.",
-      linkTexto: "Entrar no Google Meet",
-      linkUrl: "https://meet.google.com/acy-kibr-vvt"
+      resumo: "Estudo da doutrina e do Catecismo da Igreja.",
+      links: [
+        { texto: "Entrar no Meet", url: "https://meet.google.com/acy-kibr-vvt" }
+      ]
     },
     {
-      sigla: "Sanctum Rosarium",
-      nome: "Terço em Latim",
-      categoria: "Devoção",
       dia: "Quarta",
       diaCompleto: "Quarta-feira",
-      diaNumero: 3,
       horario: "13h00",
+      nome: "Sanctum Rosarium",
       local: "Praça do Ciclo Básico (CB)",
-      descricao:
-        "Oração do Santo Rosário na língua tradicional da Igreja, unindo devoção mariana e tradição litúrgica no coração do campus.",
-      linkTexto: "Ver no mapa",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Ciclo+Basico+Unicamp+Campinas"
+      resumo: "Oração do Santo Terço em latim.",
+      links: [
+        { texto: "Mapa", url: "https://www.google.com/maps/search/?api=1&query=Ciclo+Basico+Unicamp+Campinas" }
+      ]
     },
     {
-      sigla: "GPAS",
-      nome: "Grupo de Partilha de Arte Sacra",
-      categoria: "Cultura & Fé",
       dia: "Quinta",
       diaCompleto: "Quinta-feira",
-      diaNumero: 4,
       horario: "18h00",
+      nome: "Grupo de Partilha de Arte Sacra (GPAS)",
       local: "Sala AP — Instituto de Artes (IA)",
-      descricao:
-        "Encontros dedicados à contemplação, história e diálogo entre a fé cristã e as expressões artísticas ao longo dos séculos.",
-      linkTexto: "Ver no mapa",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Instituto+de+Artes+Unicamp+Campinas"
+      resumo: "Encontros sobre arte sacra e tradição cristã.",
+      links: [
+        { texto: "Mapa", url: "https://www.google.com/maps/search/?api=1&query=Instituto+de+Artes+Unicamp+Campinas" }
+      ]
     },
     {
-      sigla: "Santo Terço",
-      nome: "Santo Terço Mariano",
-      categoria: "Devoção",
       dia: "Sexta",
       diaCompleto: "Sexta-feira",
-      diaNumero: 5,
-      horario: "12h20 (Presencial) • 20h00 (Online)",
-      local: "Praça do Ciclo Básico (CB) e Google Meet",
-      descricao:
-        "Fechamento da semana em oração com Nossa Senhora: ao meio-dia no Ciclo Básico e à noite em formato online.",
-      linkTexto: "Ver Praça do CB",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Ciclo+Basico+Unicamp+Campinas",
-      extraLinkTexto: "Entrar no Terço Online (20h)",
-      extraLinkUrl: "https://meet.google.com/okh-spov-foq"
+      horario: "12h20 e 20h00",
+      nome: "Santo Terço",
+      local: "Praça do CB (12h20) · Google Meet (20h00)",
+      resumo: "Presencial no almoço e online à noite.",
+      links: [
+        { texto: "Mapa (CB)", url: "https://www.google.com/maps/search/?api=1&query=Ciclo+Basico+Unicamp+Campinas" },
+        { texto: "Meet (20h)", url: "https://meet.google.com/okh-spov-foq" }
+      ]
     }
   ]
 };

@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pastoral Universitária da Unicamp</title>
-  <meta name="description" content="Comunidade católica na Unicamp ligada à Arquidiocese de Campinas. Confira horários das missas no campus, grupos de oração, estudos bíblicos, doutrina, terço e atividades semanais.">
+  <meta name="description" content="Comunidade católica na Unicamp ligada à Arquidiocese de Campinas. Horários das missas no campus, grupos de estudo, oração, terço e igrejas próximas.">
   <link rel="icon" href="logo.png" type="image/png">
 
-  <!-- Google Fonts: Outfit (Corpo) e Playfair Display (Títulos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,28 +20,25 @@
     <div class="header-inner">
       <a href="#inicio" class="brand-link">
         <img src="logo.png" alt="Logo Pastoral Universitária da Unicamp">
-        <div class="brand-text">
-          <strong>Pastoral Universitária</strong>
-          <span>UNICAMP</span>
-        </div>
+        <span class="brand-name">Pastoral Universitária</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="#inicio" class="active">Início</a>
         <a href="#missas">Missas</a>
-        <a href="#atividades">Atividades</a>
+        <a href="#atividades">Programação</a>
         <a href="igrejas/">Igrejas Próximas</a>
         <a href="#contato">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <button class="btn-font" onclick="toggleFontSize()" title="Aumentar ou restaurar tamanho da fonte" aria-label="Alterar tamanho da fonte">A</button>
+        <button class="btn-font" onclick="toggleFontSize()" title="Aumentar ou restaurar fonte" aria-label="Alterar tamanho da fonte">A</button>
         <button class="btn-pix" onclick="openPixModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           PIX
         </button>
         <button id="btn-menu-mobile" class="btn-menu-mobile" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
@@ -50,9 +46,9 @@
     <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
       <a href="#inicio" class="active" onclick="closeMobileMenu()">Início</a>
       <a href="#missas" onclick="closeMobileMenu()">Missas no Campus</a>
-      <a href="#atividades" onclick="closeMobileMenu()">Atividades e Grupos</a>
+      <a href="#atividades" onclick="closeMobileMenu()">Programação Semanal</a>
       <a href="igrejas/" onclick="closeMobileMenu()">Igrejas Próximas</a>
-      <a href="#contato" onclick="closeMobileMenu()">Contato e Apoio</a>
+      <a href="#contato" onclick="closeMobileMenu()">Contato</a>
     </nav>
   </header>
 
@@ -61,175 +57,112 @@
     <!-- HERO SPLIT 50/50 -->
     <section id="inicio" class="hero-split">
       <div class="hero-left">
-        <span class="tag-subtitle">Comunidade Católica • Unicamp Campinas</span>
-        <h1 class="hero-title">Sua casa de fé<br>dentro da <em>Unicamp.</em></h1>
-        <p class="hero-lead">
-          De segunda a sexta no campus, vivemos a fé católica em comunidade com Santa Missa, grupos de oração, estudos, terço e amizades verdadeiras para caminhar com você durante toda a vida universitária.
+        <span class="eyebrow">Arquidiocese de Campinas · Unicamp</span>
+        <h1 class="hero-title">Pastoral<br>Universitária<br><em>Unicamp.</em></h1>
+        <p class="hero-desc">
+          Comunidade católica na Universidade Estadual de Campinas. Missas semanais no campus, grupos de oração, estudos e devoção abertos a toda a comunidade acadêmica.
         </p>
 
-        <div class="hero-cta-row">
-          <a href="#atividades" class="btn-white">Ver programação da semana &rsaquo;</a>
-          <a href="https://www.instagram.com/pastoralunicamp/" target="_blank" rel="noopener noreferrer" class="btn-outline-white">@pastoralunicamp ↗</a>
+        <div class="hero-actions">
+          <a href="#atividades" class="btn-solid-white">Ver programação da semana &rsaquo;</a>
+          <a href="https://www.instagram.com/pastoralunicamp/" target="_blank" rel="noopener noreferrer" class="btn-line-white">@pastoralunicamp</a>
         </div>
 
-        <div class="hero-meta">
-          <strong>MISSAS SEMANAIS NA SALA EM20 (BLOCO A FEA/FEM)</strong>
-          <span>Quartas-feiras às 18h10 &nbsp;|&nbsp; Quintas-feiras às 12h15</span>
+        <div class="hero-foot">
+          <strong>Missas no campus:</strong> Quartas às 18h10 · Quintas às 12h15 (Sala EM20 — FEA/FEM)
         </div>
       </div>
 
       <div class="hero-right">
-        <div class="hero-visual-card">
-          <!--
-            DICA: Quando quiser colocar uma foto real da comunidade aqui no Hero,
-            salve a foto na pasta (ex: foto-pastoral.jpg) e descomente a linha abaixo:
-            <img src="foto-pastoral.jpg" alt="Comunidade da Pastoral Universitária da Unicamp" class="hero-photo-cover">
-          -->
-          <div class="hero-emblem-row">
-            <div class="hero-logo-badge">
-              <img src="logo.png" alt="Brasão Pastoral Universitária da Unicamp">
-            </div>
-            <div>
-              <div class="tag-subtitle" style="margin-bottom: 4px; color: #7dd3fc;">Barão Geraldo • Campinas</div>
-              <h2 class="serif-title" style="font-size: 1.35rem; color: #ffffff;">Pastoral Universitária</h2>
-              <p style="font-size: 0.85rem; color: #cbd5e1;">Ligada à Arquidiocese de Campinas</p>
-            </div>
-          </div>
-
-          <div class="today-badge">
-            <span class="today-dot"></span>
-            <span id="today-label">Hoje na Pastoral</span>
-          </div>
-          <ul id="today-list" class="today-list"></ul>
+        <!--
+          Quando quiser usar uma foto real da Pastoral aqui, salve-a na pasta
+          (ex: foto-pastoral.jpg), troque a div "hero-logo-frame" pela tag abaixo:
+          <img src="foto-pastoral.jpg" alt="Pastoral Universitária da Unicamp" class="hero-photo">
+        -->
+        <div class="hero-logo-frame">
+          <img src="logo.png" alt="Logo Pastoral Universitária da Unicamp">
         </div>
 
-        <div class="quote-box">
+        <blockquote class="hero-quote">
           <p>"A Eucaristia é a minha estrada para o Céu."</p>
           <small>São Carlo Acutis</small>
-        </div>
+        </blockquote>
       </div>
     </section>
 
     <!-- 01. HORÁRIOS DAS MISSAS -->
-    <section id="missas" class="section-light">
-      <div class="section-container">
-        <div class="section-heading">
-          <span class="tag-subtitle" style="color: var(--blue-primary);">01 &nbsp; Liturgia no Campus</span>
-          <h2>Horários das Missas</h2>
-          <p>Celebramos a Santa Missa semanalmente dentro da Unicamp, em horários pensados para encaixar entre as aulas e o almoço.</p>
+    <section id="missas" class="section-white">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="eyebrow" style="color: var(--blue-primary);">01 &nbsp; Santa Missa</span>
+          <h2>Missas na Unicamp</h2>
+          <p>Celebrações semanais realizadas dentro do campus de Barão Geraldo.</p>
         </div>
 
-        <div id="missas-grid" class="cards-grid-3"></div>
+        <div id="mass-grid" class="mass-grid"></div>
 
-        <div class="callout-banner">
-          <div>
-            <h3>Procurando missa no fim de semana?</h3>
-            <p>Confira os horários da Paróquia Santa Isabel, Carmelo Santa Teresinha e capelas próximas à Unicamp.</p>
-          </div>
-          <a href="igrejas/" class="btn-primary">Ver Igrejas Próximas &rsaquo;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02. PROGRAMAÇÃO SEMANAL E GRUPOS -->
-    <section id="atividades" class="section-white">
-      <div class="section-container">
-        <div class="section-heading">
-          <span class="tag-subtitle" style="color: var(--blue-primary);">02 &nbsp; Vida em Comunidade</span>
-          <h2>Atividades da Semana</h2>
-          <p>De segunda a sexta, temos grupos de formação, oração, devoção e partilha abertos a todos os estudantes, pesquisadores e servidores.</p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filtrar atividades por dia da semana">
-          <button class="filter-btn active" onclick="filterActivities('Todos', this)">Todos os dias</button>
-          <button class="filter-btn" onclick="filterActivities('Segunda', this)">Segunda</button>
-          <button class="filter-btn" onclick="filterActivities('Terça', this)">Terça</button>
-          <button class="filter-btn" onclick="filterActivities('Quarta', this)">Quarta</button>
-          <button class="filter-btn" onclick="filterActivities('Quinta', this)">Quinta</button>
-          <button class="filter-btn" onclick="filterActivities('Sexta', this)">Sexta</button>
-        </div>
-
-        <div id="atividades-grid" class="cards-grid-3"></div>
-      </div>
-    </section>
-
-    <!-- 03. ACOLHIMENTO PARA CALOUROS E NOVOS MEMBROS -->
-    <section class="section-dark">
-      <div class="section-container">
-        <div class="section-heading">
-          <span class="tag-subtitle" style="color: #7dd3fc;">03 &nbsp; Novo na Unicamp?</span>
-          <h2>Você não precisa caminhar sozinho.</h2>
-          <p>Seja você calouro chegando de outra cidade, veterano, pós-graduando ou servidor, nossa comunidade está sempre de portas abertas.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="num">01</div>
-            <h3>Chegue quando puder</h3>
-            <p>Não é preciso fazer inscrição prévia. Escolha uma missa ou grupo que encaixe na sua grade de aulas e venha participar.</p>
-          </div>
-          <div class="step-card">
-            <div class="num">02</div>
-            <h3>Acompanhe os avisos</h3>
-            <p>Siga o <strong>@pastoralunicamp</strong> no Instagram para ficar por dentro de salas atualizadas, retiros, palestras e celebrações especiais.</p>
-          </div>
-          <div class="step-card">
-            <div class="num">03</div>
-            <h3>Encontre uma família</h3>
-            <p>Fale com qualquer integrante ao final da missa ou dos grupos. Será uma alegria enorme te acolher na nossa comunidade!</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. CONTATO E APOIO -->
-    <section id="contato" class="section-light">
-      <div class="section-container">
-        <div class="section-heading">
-          <span class="tag-subtitle" style="color: var(--blue-primary);">04 &nbsp; Fale Conosco</span>
-          <h2>Contato e Apoio</h2>
-          <p>Tem alguma dúvida, quer entrar no nosso grupo de avisos ou ajudar a manter a Pastoral? Fale com a gente por qualquer um dos canais abaixo.</p>
-        </div>
-
-        <div class="contact-grid">
-          <article class="white-card">
-            <div class="card-eyebrow">
-              <span class="pill">Redes Sociais</span>
-            </div>
-            <h3>Instagram</h3>
-            <p class="card-desc">Acompanhe os avisos da semana, fotos dos encontros, retiros e novidades da Pastoral no campus.</p>
-            <div class="card-links">
-              <a class="text-action" href="https://www.instagram.com/pastoralunicamp/" target="_blank" rel="noopener noreferrer">@pastoralunicamp ↗</a>
-            </div>
-          </article>
-
-          <article class="white-card">
-            <div class="card-eyebrow">
-              <span class="pill">Coordenação</span>
-            </div>
-            <h3>E-mail Oficial</h3>
-            <p class="card-desc">Para dúvidas gerais, parcerias, convites ou contato direto com a coordenação da Pastoral Universitária.</p>
-            <div class="card-links">
-              <a class="text-action" href="mailto:pastoral.unicamp@gmail.com">pastoral.unicamp@gmail.com ↗</a>
-            </div>
-          </article>
-
-          <article class="white-card card-dark-accent">
-            <div class="card-eyebrow">
-              <span class="pill">Contribuição</span>
-            </div>
-            <h3>Apoie a Pastoral</h3>
-            <p class="card-desc">Sua ajuda via PIX contribui diretamente para a manutenção das missas, materiais litúrgicos e eventos universitários.</p>
-            <div class="card-links">
-              <button class="btn-primary" onclick="openPixModal()">Ver chave PIX</button>
-            </div>
-          </article>
-        </div>
-
-        <p class="institutional-strip">
-          Comunidade católica na <a href="https://www.unicamp.br/" target="_blank" rel="noopener noreferrer">Unicamp</a> &nbsp;•&nbsp;
-          Ligada à <a href="https://arquidiocesecampinas.com/" target="_blank" rel="noopener noreferrer">Arquidiocese de Campinas</a>
+        <p class="weekend-note">
+          Para missas aos sábados e domingos, confira os horários das
+          <a class="inline-link" href="igrejas/">Igrejas Próximas à Unicamp →</a>
         </p>
+      </div>
+    </section>
+
+    <!-- 02. PROGRAMAÇÃO SEMANAL (AGENDA EDITORIAL ESCURA) -->
+    <section id="atividades" class="section-navy">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="eyebrow" style="color: #7dd3fc;">02 &nbsp; Programação Semanal</span>
+          <h2>Grupos e Atividades</h2>
+          <p>Todos os encontros são abertos — não é necessário fazer inscrição prévia.</p>
+        </div>
+
+        <div class="day-tabs" role="tablist" aria-label="Filtrar por dia da semana">
+          <button class="day-tab active" onclick="filterDay('Todos', this)">Todos</button>
+          <button class="day-tab" onclick="filterDay('Segunda', this)">Segunda</button>
+          <button class="day-tab" onclick="filterDay('Terça', this)">Terça</button>
+          <button class="day-tab" onclick="filterDay('Quarta', this)">Quarta</button>
+          <button class="day-tab" onclick="filterDay('Quinta', this)">Quinta</button>
+          <button class="day-tab" onclick="filterDay('Sexta', this)">Sexta</button>
+        </div>
+
+        <ul id="schedule-list" class="schedule-list"></ul>
+      </div>
+    </section>
+
+    <!-- 03. CONTATO E APOIO -->
+    <section id="contato" class="section-paper">
+      <div class="wrap contact-layout">
+        <div>
+          <span class="eyebrow" style="color: var(--blue-primary);">03 &nbsp; Comunidade</span>
+          <h2 class="serif" style="font-size: clamp(1.85rem, 3vw, 2.3rem); color: var(--blue-dark); margin-bottom: 12px;">Contato</h2>
+          <p style="color: var(--ink-muted); max-width: 520px;">
+            A Pastoral Universitária é mantida por estudantes, professores e servidores católicos da Unicamp. Em caso de dúvidas ou alterações de sala durante o semestre, acompanhe o Instagram ou escreva para a coordenação.
+          </p>
+
+          <ul id="contact-info-list" class="info-rows">
+            <li>
+              <span class="label">Instagram</span>
+              <a class="inline-link" href="https://www.instagram.com/pastoralunicamp/" target="_blank" rel="noopener noreferrer">@pastoralunicamp ↗</a>
+            </li>
+            <li>
+              <span class="label">E-mail</span>
+              <a class="inline-link" href="mailto:pastoral.unicamp@gmail.com">pastoral.unicamp@gmail.com</a>
+            </li>
+            <li>
+              <span class="label">Missas de fim de semana</span>
+              <a class="inline-link" href="igrejas/">Ver Igrejas Próximas →</a>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="pix-panel">
+          <span class="eyebrow" style="color: var(--blue-primary); margin-bottom: 6px;">Doações</span>
+          <h3>Apoie a Pastoral</h3>
+          <p>Sua contribuição ajuda a custear materiais litúrgicos, missas e eventos da Pastoral na Unicamp.</p>
+          <div class="pix-code" data-pix-key>pu.unicamp@gmail.com</div>
+          <button class="btn-copy" onclick="copyPixKey(this)">Copiar chave PIX</button>
+        </aside>
       </div>
     </section>
 
@@ -238,26 +171,23 @@
   <!-- RODAPÉ -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-links">
-        <a href="#inicio">Início</a>
-        <a href="#missas">Missas</a>
-        <a href="#atividades">Atividades</a>
-        <a href="igrejas/">Igrejas Próximas</a>
-        <a href="https://www.instagram.com/pastoralunicamp/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </div>
-      <p class="footer-copy">© 2026 Pastoral Universitária da Unicamp. Todos os direitos reservados.</p>
+      <span>© 2026 Pastoral Universitária da Unicamp</span>
+      <span>
+        <a href="https://www.unicamp.br/" target="_blank" rel="noopener noreferrer">Unicamp</a>
+        &nbsp;·&nbsp;
+        <a href="https://arquidiocesecampinas.com/" target="_blank" rel="noopener noreferrer">Arquidiocese de Campinas</a>
+      </span>
     </div>
   </footer>
 
   <!-- MODAL PIX -->
   <div id="modal-pix" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
     <div class="modal-box">
-      <span class="tag-subtitle" style="color: var(--blue-primary); margin-bottom: 6px;">Doações e Ajuda</span>
-      <h3 id="modal-pix-title" class="serif-title">Apoie a Pastoral</h3>
-      <p>Sua contribuição ajuda a manter nossas missas, grupos e eventos universitários na Unicamp.</p>
-      <div id="pix-key-value" class="pix-key-box">pu.unicamp@gmail.com</div>
+      <h3 id="modal-pix-title" class="serif">Apoie a Pastoral</h3>
+      <p>Sua contribuição ajuda a manter nossas atividades e eventos universitários.</p>
+      <div class="pix-code" data-pix-key>pu.unicamp@gmail.com</div>
       <div class="modal-actions">
-        <button class="btn-copy-pix" onclick="copyPixKey(this)">Copiar chave PIX</button>
+        <button class="btn-copy" onclick="copyPixKey(this)">Copiar chave</button>
         <button class="btn-close-modal" onclick="closePixModal()">Fechar</button>
       </div>
     </div>

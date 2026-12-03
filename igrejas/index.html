@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Igrejas Próximas — Pastoral Universitária da Unicamp</title>
-  <meta name="description" content="Horários de missas dominicais e semanais em paróquias, mosteiros e comunidades próximas à Unicamp, em Barão Geraldo.">
+  <meta name="description" content="Horários de missas em paróquias, mosteiros e comunidades próximas à Unicamp, em Barão Geraldo.">
   <link rel="icon" href="../logo.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -20,28 +20,25 @@
     <div class="header-inner">
       <a href="../" class="brand-link">
         <img src="../logo.png" alt="Logo Pastoral Universitária da Unicamp">
-        <div class="brand-text">
-          <strong>Pastoral Universitária</strong>
-          <span>UNICAMP</span>
-        </div>
+        <span class="brand-name">Pastoral Universitária</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="../">Início</a>
         <a href="../#missas">Missas</a>
-        <a href="../#atividades">Atividades</a>
+        <a href="../#atividades">Programação</a>
         <a href="./" class="active">Igrejas Próximas</a>
         <a href="../#contato">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <button class="btn-font" onclick="toggleFontSize()" title="Aumentar ou restaurar tamanho da fonte" aria-label="Alterar tamanho da fonte">A</button>
+        <button class="btn-font" onclick="toggleFontSize()" title="Aumentar ou restaurar fonte" aria-label="Alterar tamanho da fonte">A</button>
         <button class="btn-pix" onclick="openPixModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           PIX
         </button>
         <button id="btn-menu-mobile" class="btn-menu-mobile" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
@@ -49,131 +46,93 @@
     <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
       <a href="../" onclick="closeMobileMenu()">Início</a>
       <a href="../#missas" onclick="closeMobileMenu()">Missas no Campus</a>
-      <a href="../#atividades" onclick="closeMobileMenu()">Atividades e Grupos</a>
+      <a href="../#atividades" onclick="closeMobileMenu()">Programação Semanal</a>
       <a href="./" class="active" onclick="closeMobileMenu()">Igrejas Próximas</a>
-      <a href="../#contato" onclick="closeMobileMenu()">Contato e Apoio</a>
+      <a href="../#contato" onclick="closeMobileMenu()">Contato</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- HERO INTERNO -->
-    <section class="page-hero">
-      <div class="section-container page-hero-inner">
-        <div>
-          <span class="tag-subtitle" style="color: #bae6fd;">Barão Geraldo • Campinas</span>
-          <h1>Igrejas Próximas à Unicamp</h1>
-          <p>Opções de paróquias, mosteiros e comunidades para missas dominicais e vida sacramental na região do campus.</p>
-        </div>
-        <svg class="page-hero-icon" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.4" aria-hidden="true">
-          <path d="M12 2v4m-2-2h4M6 22V10l6-4 6 4v12M2 22h20M10 22v-5a2 2 0 114 0v5"/>
-        </svg>
+    <section class="page-band">
+      <div class="wrap">
+        <span class="eyebrow" style="color: #e0f2fe;">Barão Geraldo · Campinas</span>
+        <h1>Igrejas Próximas à Unicamp</h1>
+        <p>Paróquia, mosteiro e comunidade na região do campus para missas dominicais e semanais.</p>
       </div>
     </section>
 
-    <!-- LISTA DE IGREJAS -->
-    <section class="section-light">
-      <div class="section-container">
-        <div class="cards-grid-3">
+    <section class="section-white">
+      <div class="wrap">
+        <ul class="church-list">
 
-          <article class="white-card">
-            <div class="card-eyebrow">
-              <span class="pill">Paróquia</span>
-              <span class="pill pill-muted">Barão Geraldo</span>
+          <li class="church-row">
+            <div>
+              <h2>Paróquia Santa Isabel</h2>
+              <p class="church-desc">Principal paróquia do distrito de Barão Geraldo, frequentada por estudantes, professores e famílias da região.</p>
             </div>
-            <h3>Paróquia Santa Isabel</h3>
-            <p class="card-desc">A principal paróquia do distrito de Barão Geraldo, muito frequentada por estudantes, professores e famílias da região.</p>
+            <ul class="church-details">
+              <li><strong>Domingos:</strong> 09h, 11h e 18h</li>
+              <li><strong>Sábados:</strong> 18h</li>
+              <li><strong>Terça a Sexta:</strong> 19h</li>
+              <li><strong>Endereço:</strong> Rua Benedito Alves Aranha, 226 — Barão Geraldo</li>
+              <li><a class="inline-link" href="https://maps.google.com/?q=Paróquia+Santa+Isabel+Barão+Geraldo" target="_blank" rel="noopener noreferrer">Abrir no Google Maps ↗</a></li>
+            </ul>
+          </li>
 
-            <div class="card-meta-box">
-              <strong>Domingos: 09h, 11h e 18h</strong>
-              <span>Sábados: 18h • Terça a Sexta: 19h</span>
-              <span>Rua Benedito Alves Aranha, 226 — Barão Geraldo</span>
+          <li class="church-row">
+            <div>
+              <h2>Carmelo Santa Teresinha</h2>
+              <p class="church-desc">Mosteiro católico de clausura onde as irmãs carmelitas vivem dedicadas à vida contemplativa e à oração.</p>
             </div>
+            <ul class="church-details">
+              <li><strong>Missas diárias:</strong> 07h</li>
+              <li><strong>Endereço:</strong> Rua Luiz Vicentin, 612 — Jardim Santa Genebra II, Barão Geraldo</li>
+              <li><a class="inline-link" href="https://www.google.com/maps/search/?api=1&query=Carmelo+Santa+Teresinha+Barao+Geraldo+Campinas" target="_blank" rel="noopener noreferrer">Abrir no Google Maps ↗</a></li>
+            </ul>
+          </li>
 
-            <div class="card-links">
-              <a class="text-action" href="https://maps.google.com/?q=Paróquia+Santa+Isabel+Barão+Geraldo" target="_blank" rel="noopener noreferrer">
-                Abrir no Google Maps ↗
-              </a>
+          <li class="church-row">
+            <div>
+              <h2>Comunidade Cristo Redentor</h2>
+              <p class="church-desc">Capela localizada na Cidade Universitária, próxima ao campus da Unicamp.</p>
             </div>
-          </article>
+            <ul class="church-details">
+              <li><strong>Sábados:</strong> 19h30</li>
+              <li><strong>Endereço:</strong> R. Eurico Wanderley de Moraes Carvalho, 298 — Cidade Universitária</li>
+              <li><a class="inline-link" href="https://www.google.com/maps/search/?api=1&query=R.+Eurico+Wanderley+de+Moraes+Carvalho+298+Campinas" target="_blank" rel="noopener noreferrer">Abrir no Google Maps ↗</a></li>
+            </ul>
+          </li>
 
-          <article class="white-card">
-            <div class="card-eyebrow">
-              <span class="pill">Mosteiro</span>
-              <span class="pill pill-muted">Jd. Santa Genebra II</span>
-            </div>
-            <h3>Carmelo Santa Teresinha</h3>
-            <p class="card-desc">Mosteiro católico de clausura onde as irmãs carmelitas vivem dedicadas à vida contemplativa e à oração pela Igreja e pelo mundo.</p>
+        </ul>
 
-            <div class="card-meta-box">
-              <strong>Missas diárias: 07h</strong>
-              <span>Rua Luiz Vicentin, 612 — Jardim Santa Genebra II, Barão Geraldo</span>
-            </div>
-
-            <div class="card-links">
-              <a class="text-action" href="https://www.google.com/maps/search/?api=1&query=Carmelo+Santa+Teresinha+Barao+Geraldo+Campinas" target="_blank" rel="noopener noreferrer">
-                Abrir no Google Maps ↗
-              </a>
-            </div>
-          </article>
-
-          <article class="white-card card-dark-accent">
-            <div class="card-eyebrow">
-              <span class="pill">Comunidade</span>
-              <span class="pill pill-muted">Cidade Universitária</span>
-            </div>
-            <h3>Comunidade Cristo Redentor</h3>
-            <p class="card-desc">Comunidade localizada na Cidade Universitária, muito próxima ao campus da Unicamp, com celebração aos sábados à noite.</p>
-
-            <div class="card-meta-box">
-              <strong>Sábados: 19h30</strong>
-              <span>R. Eurico Wanderley de Moraes Carvalho, 298 — Cidade Universitária</span>
-            </div>
-
-            <div class="card-links">
-              <a class="text-action" href="https://www.google.com/maps/search/?api=1&query=R.+Eurico+Wanderley+de+Moraes+Carvalho+298+Campinas" target="_blank" rel="noopener noreferrer">
-                Abrir no Google Maps ↗
-              </a>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="callout-banner">
-          <div>
-            <h3>Quer conferir as missas durante a semana no campus?</h3>
-            <p>Volte para a página inicial e veja a programação completa de segunda a sexta na Unicamp.</p>
-          </div>
-          <a href="../#missas" class="btn-primary">&lsaquo; Voltar para Missas no Campus</a>
-        </div>
+        <p class="weekend-note">
+          <a class="inline-link" href="../#missas">← Voltar para as missas na Unicamp</a>
+        </p>
       </div>
     </section>
 
   </main>
 
-  <!-- RODAPÉ -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-links">
-        <a href="../">Início</a>
-        <a href="../#missas">Missas</a>
-        <a href="../#atividades">Atividades</a>
-        <a href="./">Igrejas Próximas</a>
-        <a href="https://www.instagram.com/pastoralunicamp/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </div>
-      <p class="footer-copy">© 2026 Pastoral Universitária da Unicamp. Todos os direitos reservados.</p>
+      <span>© 2026 Pastoral Universitária da Unicamp</span>
+      <span>
+        <a href="https://www.unicamp.br/" target="_blank" rel="noopener noreferrer">Unicamp</a>
+        &nbsp;·&nbsp;
+        <a href="https://arquidiocesecampinas.com/" target="_blank" rel="noopener noreferrer">Arquidiocese de Campinas</a>
+      </span>
     </div>
   </footer>
 
   <!-- MODAL PIX -->
   <div id="modal-pix" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
     <div class="modal-box">
-      <span class="tag-subtitle" style="color: var(--blue-primary); margin-bottom: 6px;">Doações e Ajuda</span>
-      <h3 id="modal-pix-title" class="serif-title">Apoie a Pastoral</h3>
-      <p>Sua contribuição ajuda a manter nossas missas, grupos e eventos universitários na Unicamp.</p>
-      <div id="pix-key-value" class="pix-key-box">pu.unicamp@gmail.com</div>
+      <h3 id="modal-pix-title" class="serif">Apoie a Pastoral</h3>
+      <p>Sua contribuição ajuda a manter nossas atividades e eventos universitários.</p>
+      <div class="pix-code" data-pix-key>pu.unicamp@gmail.com</div>
       <div class="modal-actions">
-        <button class="btn-copy-pix" onclick="copyPixKey(this)">Copiar chave PIX</button>
+        <button class="btn-copy" onclick="copyPixKey(this)">Copiar chave</button>
         <button class="btn-close-modal" onclick="closePixModal()">Fechar</button>
       </div>
     </div>
