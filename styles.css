@@ -97,8 +97,8 @@ h1, h2, h3, .serif {
 }
 
 .brand-link img {
-  height: 40px;
-  width: auto;
+  height: 36px;
+  width: 36px;
   object-fit: contain;
 }
 
@@ -167,6 +167,12 @@ h1, h2, h3, .serif {
 
 .btn-font:hover {
   background: #f1f5f9;
+}
+
+.btn-font.active {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
+  background: #eaf6fc;
 }
 
 .btn-pix {
@@ -323,12 +329,12 @@ h1, h2, h3, .serif {
 .hero-right {
   background-color: var(--blue-dark);
   color: #ffffff;
-  padding: 56px 8%;
+  padding: 48px 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
+  gap: 28px;
 }
 
 .hero-logo-frame {
@@ -350,14 +356,14 @@ h1, h2, h3, .serif {
 
 .hero-photo {
   width: 100%;
-  max-width: 460px;
-  max-height: 400px;
-  object-fit: cover;
-  border-radius: 10px;
+  max-width: 600px;
+  height: auto;
+  border-radius: 8px;
 }
 
 .hero-quote {
-  max-width: 380px;
+  width: 100%;
+  max-width: 600px;
   border-left: 3px solid var(--blue-primary);
   padding-left: 18px;
 }

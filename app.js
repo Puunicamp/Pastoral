@@ -10,6 +10,11 @@
   window.toggleFontSize = function () {
     fontExpanded = !fontExpanded;
     document.documentElement.style.setProperty('--font-scale', fontExpanded ? '1.14' : '1');
+    document.querySelectorAll('.btn-font').forEach((btn) => {
+      btn.classList.toggle('active', fontExpanded);
+      btn.textContent = fontExpanded ? 'A+' : 'A';
+      btn.setAttribute('aria-pressed', String(fontExpanded));
+    });
   };
 
   // Menu mobile
@@ -179,4 +184,56 @@
 
   renderMissas();
   renderSchedule('Todos');
+
+  // Atualizar destaque do menu conforme a rolagem na página inicial
+  const sectionIds = ['inicio', 'missas', 'atividades', 'contato'];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  if (sections.length > 0) {
+    const navLinks = document.querySelectorAll('.main-nav a[href^="#"], .mobile-nav a[href^="#"]');
+
+    const setActiveNav = (id) => {
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+      });
+    };
+
+    const updateActiveOnScroll = () => {
+      const scrollY = window.scrollY;
+      const nearBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+
+      if (nearBottom) {
+        setActiveNav(sections[sections.length - 1].id);
+        return;
+      }
+
+      let currentId = sections[0].id;
+      const offset = 140;
+      for (const sec of sections) {
+        if (sec.offsetTop - offset <= scrollY) {
+          currentId = sec.id;
+        }
+      }
+      setActiveNav(currentId);
+    };
+
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveOnScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    updateActiveOnScroll();
+  }
 })();

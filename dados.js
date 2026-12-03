@@ -10,7 +10,7 @@ window.PASTORAL_DATA = {
   contato: {
     instagramHandle: "@pastoralunicamp",
     instagramUrl: "https://www.instagram.com/pastoralunicamp/",
-    email: "pastoral.unicamp@gmail.com",
+    email: "pu.unicamp@gmail.com",
     pixKey: "pu.unicamp@gmail.com",
     // Opcional: cole aqui o link de convite do grupo de WhatsApp, se quiser exibir no site
     whatsappUrl: ""
